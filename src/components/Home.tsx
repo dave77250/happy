@@ -37,11 +37,11 @@ function getCurrentScreen(screen: CurrentScreen, ean: ProductId,
     }
 }
 
-function getEanReader(eanRead: (ean: ProductId) => void) {
+/* function getEanReader(eanRead: (ean: ProductId) => void) {
     return DEBUG
         ? <DesktopEanReader eanRead={eanRead}/>
         : <MobileEanReader eanRead={eanRead}/>
-}
+} */
 
 export function Home(_props: HomeProps) {
     const DEFAULT_APP_TITLE = "Happy";
@@ -71,7 +71,7 @@ export function Home(_props: HomeProps) {
     const displayedScreen = getCurrentScreen(currentScreen, currentEan, openProductDetails, goHome);
     const header = <Bar design="Header"
         endContent={<Button accessibleName="Settings" icon="settings" title="Go to Settings" onClick={openSettings}/>}
-        startContent={<Button accessibleName="Home" icon="home" title="Go Home" onClick={goHome}/>}>
+        startContent={<Button accessibleName="Home" icon="home" title="Go Home" onClick={() => goHome()}/>}>
             <Label>{title}</Label>
     </Bar>;
 
