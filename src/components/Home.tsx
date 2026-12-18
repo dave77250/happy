@@ -9,6 +9,7 @@ import { NativeEanReader } from "./NativeEanReader";
 import "@ui5/webcomponents-icons/dist/home.js";
 import "@ui5/webcomponents-icons/dist/settings.js";
 import { useState } from "react";
+import "@ui5/webcomponents-icons/dist/bar-code.js";
 
 enum CurrentScreen {
     ProductList = 'ProductList',
