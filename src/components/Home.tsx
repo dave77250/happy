@@ -21,7 +21,7 @@ export type HomeProps = {
 // ex de produit avec rappel : 3560071492809
 // ex de produit sans rappel : 7622210449283
 
-const DEBUG = false;
+const DEBUG = true;
 
 function getCurrentScreen(screen: CurrentScreen, ean: ProductId,
     setEan: (ean: ProductId) => void
