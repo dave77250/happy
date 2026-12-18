@@ -26,7 +26,7 @@ export interface NativeEanReaderProps {
   onError?: (message: string) => void;
 }
 
-export default function NativeEanReader({ onScan, onError }: NativeEanReaderProps) {
+export function NativeEanReader({ onScan, onError }: NativeEanReaderProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [error, setError] = useState<string | null>(null);
 
