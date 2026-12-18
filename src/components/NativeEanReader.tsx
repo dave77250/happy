@@ -127,19 +127,37 @@ export function NativeEanReader({ onScan, onError }: NativeEanReaderProps) {
   }, []);
 
   return (
-    <div style={{ textAlign: 'center', fontFamily: 'sans-serif', padding: '20px' }}>
+    <div
+      style={{
+        textAlign: 'center',
+        fontFamily: 'sans-serif',
+        padding: '20px',
+        boxSizing: 'border-box',
+        height: '100dvh',          // full viewport height (dvh handles mobile browser bars)
+        display: 'flex',
+        flexDirection: 'column',
+      }}
+    >
       {error && <p style={{ color: 'red', fontWeight: 'bold' }}>{error}</p>}
 
       <div
         style={{
+          flex: 1,                 // take all remaining height
+          minHeight: 0,            // lets the flex child shrink instead of overflowing
           margin: '20px auto',
+          width: '100%',
           maxWidth: '400px',
           borderRadius: '8px',
           overflow: 'hidden',
           background: '#000',
         }}
       >
-        <video ref={videoRef} style={{ width: '100%', display: 'block' }} muted playsInline />
+        <video
+          ref={videoRef}
+          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          muted
+          playsInline
+        />
       </div>
 
       <p style={{ color: '#666' }}>Pointez votre caméra vers un code-barres EAN-13...</p>
