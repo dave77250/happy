@@ -5,9 +5,15 @@ const fetch = window.fetch;
 const MAX_ENTRY_AGE = 60 * 60;
 
 export type RecallInfo = {
-    isRecalled: boolean,
-    recallDetailsUrl?: string
-}
+    isRecalled: false
+} | {
+    isRecalled: true,
+    recallDate: string,
+    reason: string,
+    risk: string,
+    riskDetails: string,
+    recallDetailsUrl: string
+};
 
 type CacheEntry = {
     recallInfo: RecallInfo,
@@ -52,12 +58,15 @@ async function fetchRecallInfo(ean: ProductId): Promise<RecallInfo> {
     if (Array.isArray(data) && data.length > 0) {
         return {
             isRecalled: true,
+            recallDate: data[0].date_publication,
+            reason: data[0].motif_rappel,
+            risk: data[0].risques_encourus,
+            riskDetails: data[0].description_complementaire_risque,
             recallDetailsUrl: data[0].lien_vers_la_fiche_rappel as string
         };
     } else {
         return {
-            isRecalled: false,
-            recallDetailsUrl: undefined
+            isRecalled: false
         };
     }
 }

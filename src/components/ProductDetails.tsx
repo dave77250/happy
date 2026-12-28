@@ -54,11 +54,6 @@ export function ProductDetails(props: ProductDetailsProps) {
                     </FlexBox>
                     <p></p>
                     <RecallInfoMessageStrip recallInfo={recallInfo}/>
-                    {
-                        recallInfo?.recallDetailsUrl
-                            ? <iframe src={recallInfo!.recallDetailsUrl} style={{ width: '100%' }}/>
-                            : <></>
-                    }
                 </FlexBox>
             </FlexBox>
         </FlexBox>
