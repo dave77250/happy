@@ -7,6 +7,7 @@ import "@ui5/webcomponents-icons/dist/busy.js";
 import "@ui5/webcomponents-icons/dist/favorite.js";
 import "@ui5/webcomponents-icons/dist/unfavorite.js";
 import { RecallInfoMessageStrip } from "./RecallMessageStrip";
+import { RecallInfoDetails } from "./RecallInfoDetails";
 
 export type ProductDetailsProps = {
     ean: ProductId
@@ -54,6 +55,7 @@ export function ProductDetails(props: ProductDetailsProps) {
                     </FlexBox>
                     <p></p>
                     <RecallInfoMessageStrip recallInfo={recallInfo}/>
+                    <RecallInfoDetails recallInfo={recallInfo}/>
                 </FlexBox>
             </FlexBox>
         </FlexBox>
