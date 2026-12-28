@@ -9,16 +9,16 @@ export function RecallInfoDetails(props: RecallInfoDetailsProps) {
     return props.recallInfo && props.recallInfo.isRecalled
         ? <Form>
             <FormItem labelContent={<Label>Date du rappel</Label>}>
-                <Label>props.recallInfo.recallDate</Label>
+                <Label>{props.recallInfo.recallDate}</Label>
             </FormItem>
             <FormItem labelContent={<Label>Raison</Label>}>
-                <Label>props.recallInfo.reason</Label>
+                <Label>{props.recallInfo.reason}</Label>
             </FormItem>
             <FormItem labelContent={<Label>Risque</Label>}>
-                <Label>props.recallInfo.risk</Label>
+                <Label>{props.recallInfo.risk}</Label>
             </FormItem>
             <FormItem labelContent={<Label>Risque (détails)</Label>}>
-                <Label>props.recallInfo.riskDetails</Label>
+                <Label>{props.recallInfo.riskDetails}</Label>
             </FormItem>
             <FormItem labelContent={<Label>Fiche</Label>}>
                 <Link href={props.recallInfo.recallDetailsUrl}>Lien</Link>
