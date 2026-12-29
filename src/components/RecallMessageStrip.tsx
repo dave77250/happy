@@ -14,7 +14,7 @@ export function RecallInfoMessageStrip(props: RecallMessageStripProps) {
             const recallTime = props.recallInfo.recallDate.getMilliseconds();
             const now = Date.now();
             const recallAgeInMonths = (now - recallTime) / MILLISECONDS_IN_MONTH;
-            return recallAgeInMonths >= 3
+            return recallAgeInMonths >= AGE_LIMIT
                 ? <MessageStrip design="Critical" hideCloseButton={true}>Ce produit fait l'objet d'un rappel</MessageStrip>
                 : <MessageStrip design="Information" hideCloseButton={true}>Ce produit a fait l'objet d'un rappel</MessageStrip>;
         } else {
