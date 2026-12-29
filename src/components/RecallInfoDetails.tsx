@@ -18,7 +18,7 @@ export function RecallInfoDetails(props: RecallInfoDetailsProps) {
                 <Label>{props.recallInfo.risk}</Label>
             </FormItem>
             {
-                props.recallInfo.riskDetails.length > 0
+                props.recallInfo.riskDetails?.length > 0
                 ? <FormItem labelContent={<Label>Risque (détails)</Label>}>
                     <Label>{props.recallInfo.riskDetails}</Label>
                 </FormItem>
