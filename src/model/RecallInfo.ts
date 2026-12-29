@@ -8,7 +8,7 @@ export type RecallInfo = {
     isRecalled: false
 } | {
     isRecalled: true,
-    recallDate: string,
+    recallDate: Date,
     reason: string,
     risk: string,
     riskDetails: string,
@@ -58,7 +58,7 @@ async function fetchRecallInfo(ean: ProductId): Promise<RecallInfo> {
     if (Array.isArray(data) && data.length > 0) {
         return {
             isRecalled: true,
-            recallDate: data[0].date_publication,
+            recallDate: Date.parse(data[0].date_publication),
             reason: data[0].motif_rappel,
             risk: data[0].risques_encourus,
             riskDetails: data[0].description_complementaire_risque,
