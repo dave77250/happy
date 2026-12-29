@@ -55,6 +55,7 @@ export function ProductDetails(props: ProductDetailsProps) {
                     </FlexBox>
                     <p></p>
                     <RecallInfoMessageStrip recallInfo={recallInfo}/>
+                    <p></p>
                     <RecallInfoDetails recallInfo={recallInfo}/>
                 </FlexBox>
             </FlexBox>
