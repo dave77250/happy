@@ -40,9 +40,9 @@ export function ProductDetails(props: ProductDetailsProps) {
     return (
         <FlexBox direction={FlexBoxDirection.Column} style={{width: '100%' }}>
             <FlexBox direction={FlexBoxDirection.Row} style={{width: '100%' }}>
-                {avatar}
-                <FlexBox direction={FlexBoxDirection.Column} style={{ width: '80%', margin: '5px' }}>
+                <FlexBox direction={FlexBoxDirection.Column} style={{ width: '100%', margin: '5px' }}>
                     <FlexBox direction={FlexBoxDirection.Row} style={{ width: '100%'}} justifyContent="SpaceBetween">
+                        {avatar}
                         <Title level="H2" size="H2">{productName ?? "Chargement en cours..."}</Title>
                           <Icon
                             name={favIconName}
